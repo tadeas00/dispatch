@@ -228,42 +228,58 @@ export const AdminCenterModal: React.FC<AdminCenterModalProps> = ({ onClose }) =
           {activeTab === 'HOSPITALS' && (
             <div className="space-y-5">
               {/* Výběr nemocnice */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 max-h-72 overflow-y-auto pr-1 custom-scrollbar">
                 {hospitals.map((h) => {
                   const isSelected = h.id === selectedHospital.id
                   const isOverloaded = h.isOverloaded || h.occupancyPercent >= 100
                   const hasIktus = h.departments.some((d) => d.type === 'Iktové centrum')
+                  const hasKardio = h.departments.some((d) => d.type === 'Kardiocentrum')
+                  const hasTrauma = h.departments.some((d) => d.type === 'Trauma centrum')
 
                   return (
                     <button
                       key={h.id}
                       onClick={() => setSelectedHospitalId(h.id)}
-                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer relative overflow-hidden ${
+                      className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer relative overflow-hidden flex flex-col justify-between ${
                         isSelected
                           ? 'bg-purple-950/60 border-purple-500 ring-2 ring-purple-500/40 text-white shadow-lg'
                           : 'bg-slate-800/70 border-slate-700/80 hover:bg-slate-800 text-slate-300'
                       }`}
                     >
-                      <div className="font-bold text-xs truncate mb-1">{h.name}</div>
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="font-mono text-slate-400">
-                          {h.occupiedBeds}/{h.bedCapacity}
-                        </span>
-                        <span
-                          className={`font-mono font-bold px-1.5 py-0.2 rounded text-[10px] border ${
-                            isOverloaded
-                              ? 'bg-red-600 text-white border-red-400'
-                              : 'bg-slate-900 text-slate-300 border-slate-700'
-                          }`}
-                        >
-                          {h.occupancyPercent} %
-                        </span>
+                      <div>
+                        <div className="font-bold text-xs truncate mb-1" title={h.name}>{h.name}</div>
+                        <div className="flex items-center justify-between text-[11px] mb-1">
+                          <span className="font-mono text-slate-400">
+                            {h.occupiedBeds}/{h.bedCapacity}
+                          </span>
+                          <span
+                            className={`font-mono font-bold px-1.5 py-0.2 rounded text-[10px] border ${
+                              isOverloaded
+                                ? 'bg-red-600 text-white border-red-400'
+                                : 'bg-slate-900 text-slate-300 border-slate-700'
+                            }`}
+                          >
+                            {h.occupancyPercent} %
+                          </span>
+                        </div>
                       </div>
-                      {hasIktus && (
-                        <span className="text-[9px] font-semibold text-purple-300 mt-1 block">
-                          🧠 Iktové centrum
-                        </span>
-                      )}
+                      <div className="flex flex-wrap gap-1 mt-0.5">
+                        {hasIktus && (
+                          <span className="text-[8px] font-semibold text-purple-300 bg-purple-950/80 px-1 py-0.2 rounded border border-purple-800">
+                            🧠 IC
+                          </span>
+                        )}
+                        {hasKardio && (
+                          <span className="text-[8px] font-semibold text-red-300 bg-red-950/80 px-1 py-0.2 rounded border border-red-800">
+                            ❤️ K
+                          </span>
+                        )}
+                        {hasTrauma && (
+                          <span className="text-[8px] font-semibold text-rose-300 bg-rose-950/80 px-1 py-0.2 rounded border border-rose-800">
+                            🚨 T
+                          </span>
+                        )}
+                      </div>
                       {isOverloaded && (
                         <div className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500 animate-ping" />
                       )}

@@ -98,6 +98,12 @@ const createHospitalIcon = (
   const hasIktus = departments.some((d) =>
     d.type === 'Iktové centrum',
   )
+  const hasBurn = departments.some((d) =>
+    d.type === 'Popáleninové centrum',
+  )
+  const hasOrtho = departments.some((d) =>
+    d.type === 'Ortopedie',
+  )
 
   return L.divIcon({
     className: 'bg-transparent border-0',
@@ -127,6 +133,16 @@ const createHospitalIcon = (
           ${
             hasIktus
               ? `<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-purple-600 border border-white/80 rounded-full flex items-center justify-center text-[7px] text-white font-black shadow" title="Iktové centrum">IC</span>`
+              : ''
+          }
+          ${
+            hasBurn && !hasIktus
+              ? `<span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-orange-600 border border-white/80 rounded-full flex items-center justify-center text-[7px] text-white font-black shadow" title="Popáleninové centrum">🔥</span>`
+              : ''
+          }
+          ${
+            hasOrtho && !hasTrauma
+              ? `<span class="absolute -bottom-1 -left-1 w-3.5 h-3.5 bg-cyan-600 border border-white/80 rounded-full flex items-center justify-center text-[7px] text-white font-black shadow" title="Ortopedie">🦴</span>`
               : ''
           }
         </div>
@@ -531,7 +547,17 @@ const MapHospitalMarker: React.FC<{
                             ? '🧠 '
                             : dept.type === 'Kardiocentrum'
                               ? '❤️ '
-                              : ''}
+                              : dept.type === 'Trauma centrum'
+                                ? '🚨 '
+                                : dept.type === 'Popáleninové centrum'
+                                  ? '🔥 '
+                                  : dept.type === 'Ortopedie'
+                                    ? '🦴 '
+                                    : dept.type === 'Gynekologie a porodnice'
+                                      ? '👶 '
+                                      : dept.type === 'Rehabilitace'
+                                        ? '🏃 '
+                                        : ''}
                           {dept.name}
                         </span>
                         <span

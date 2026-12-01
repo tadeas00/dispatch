@@ -1,4 +1,5 @@
 export * from './mockData'
+export * from './hospitalsData'
 export * from './basesData'
 export * from './unitsData'
 export * from './callScenarios'

@@ -52,6 +52,10 @@ export type HospitalDepartmentType =
   | 'Chirurgie'
   | 'Interna'
   | 'Neurologie'
+  | 'Ortopedie'
+  | 'Gynekologie a porodnice'
+  | 'Rehabilitace'
+  | 'Popáleninové centrum'
 
 /**
  * Interface pro jednotlivé oddělení nemocnice s vlastní kapacitou

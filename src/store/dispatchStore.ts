@@ -273,6 +273,20 @@ export const findOptimalHospital = (
     ) {
       effectiveDepartment = 'Trauma centrum'
     } else if (
+      text.includes('popálen') ||
+      text.includes('popál') ||
+      text.includes('poleptán') ||
+      text.includes('ohně')
+    ) {
+      effectiveDepartment = 'Popáleninové centrum'
+    } else if (
+      text.includes('porod') ||
+      text.includes('rodí') ||
+      text.includes('těhotn') ||
+      text.includes('kontrakce')
+    ) {
+      effectiveDepartment = 'Gynekologie a porodnice'
+    } else if (
       text.includes('anafylax') ||
       text.includes('edém') ||
       text.includes('bezvědomí') ||

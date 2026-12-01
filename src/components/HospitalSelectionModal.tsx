@@ -239,6 +239,10 @@ export const HospitalSelectionModal: React.FC<HospitalSelectionModalProps> = ({
             const hasIktus = hospital.departments.some((d) => d.type === 'Iktové centrum')
             const hasKardio = hospital.departments.some((d) => d.type === 'Kardiocentrum')
             const hasTrauma = hospital.departments.some((d) => d.type.toLowerCase().includes('trauma'))
+            const hasBurn = hospital.departments.some((d) => d.type === 'Popáleninové centrum')
+            const hasOrtho = hospital.departments.some((d) => d.type === 'Ortopedie')
+            const hasGyn = hospital.departments.some((d) => d.type === 'Gynekologie a porodnice')
+            const hasRehab = hospital.departments.some((d) => d.type === 'Rehabilitace')
 
             return (
               <div
@@ -287,6 +291,26 @@ export const HospitalSelectionModal: React.FC<HospitalSelectionModalProps> = ({
                             ❤️ Kardiocentrum
                           </span>
                         )}
+                        {hasBurn && (
+                          <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-orange-950 text-orange-300 border border-orange-700">
+                            🔥 Popáleninové centrum
+                          </span>
+                        )}
+                        {hasOrtho && (
+                          <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-cyan-950 text-cyan-300 border border-cyan-700">
+                            🦴 Ortopedie
+                          </span>
+                        )}
+                        {hasGyn && (
+                          <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-pink-950 text-pink-300 border border-pink-700">
+                            👶 Porodnice & Perinatologie
+                          </span>
+                        )}
+                        {hasRehab && (
+                          <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-950 text-emerald-300 border border-emerald-700">
+                            🏃 Rehabilitační centrum
+                          </span>
+                        )}
                       </div>
                       {hospital.address && (
                         <p className="text-[11px] text-slate-400 mt-0.5">{hospital.address}</p>
@@ -312,7 +336,7 @@ export const HospitalSelectionModal: React.FC<HospitalSelectionModalProps> = ({
                   <div className="mb-3 p-2.5 rounded-lg bg-amber-950/60 border border-amber-600/70 text-amber-200 text-xs flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>
-                      <strong>Nemá Iktové centrum:</strong> Nemocnice Slaný nedisponuje iktovou jednotkou – pacienta s podezřením na CMP sem nelze vyslat!
+                      <strong>Nemá Iktové centrum:</strong> {hospital.name} nedisponuje iktovou jednotkou – pacienta s podezřením na CMP sem nelze vyslat!
                     </span>
                   </div>
                 )}
